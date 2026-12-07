@@ -1,6 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X, Mail, Phone, Globe, Facebook, Instagram } from "lucide-react";
+import { ArrowRight, Menu, Mail, Phone, Globe, Facebook, Instagram } from "lucide-react";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import logo from "@/assets/itrade-logo.png";
 
 const nav = [
@@ -47,19 +56,57 @@ export function Header() {
         <Link to="/contact" className="hidden rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-elegant lg:inline-flex">
           Request a quote
         </Link>
-        <button className="lg:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
-        </button>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <button
+              className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-card text-navy shadow-sm transition hover:border-primary/40 hover:bg-accent hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+            >
+              <Menu aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </SheetTrigger>
+          <SheetContent
+            side="right"
+            className="flex w-[min(22rem,85vw)] flex-col gap-0 border-l border-border bg-background/95 p-0 backdrop-blur-xl"
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>Site navigation</SheetTitle>
+              <SheetDescription>Choose a page or request a quote from iTrade Supplies Limited.</SheetDescription>
+            </SheetHeader>
+            <div className="border-b border-border bg-linear-to-br from-primary/10 via-background to-secondary/15 px-6 pb-6 pt-16">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Explore iTrade</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Moving Malawi’s best to the world.
+              </p>
+            </div>
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-2 p-4">
+              {nav.map((n) => (
+                <SheetClose asChild key={n.to}>
+                  <Link
+                    to={n.to}
+                    activeOptions={{ exact: true }}
+                    className="group flex items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-bold text-muted-foreground transition duration-200 hover:translate-x-1 hover:border-primary/15 hover:bg-accent hover:text-accent-foreground data-[status=active]:border-primary/20 data-[status=active]:bg-accent data-[status=active]:text-accent-foreground"
+                  >
+                    <span>{n.label}</span>
+                  </Link>
+                </SheetClose>
+              ))}
+            </nav>
+            <div className="mt-auto border-t border-border p-6">
+              <p className="text-sm text-muted-foreground">Need a quote?</p>
+              <SheetClose asChild>
+                <Link
+                  to="/contact"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-gradient px-5 py-3 font-semibold text-primary-foreground shadow-elegant transition hover:opacity-90"
+                >
+                  Request a quote <ArrowRight className="h-4 w-4" />
+                </Link>
+              </SheetClose>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
-      {open && (
-        <nav className="flex flex-col border-t border-border px-5 py-3 lg:hidden">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-bold">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-      )}
     </header>
   );
 }
