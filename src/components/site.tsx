@@ -22,9 +22,9 @@ export function Brand({ light = false }: { light?: boolean }) {
           <span className="text-secondary">iTrade</span>{" "}
           <span className="text-primary">Supplies</span>
         </span>
-        {/* <span className={`block text-[10px] uppercase tracking-[0.2em] ${light ? "text-navy-foreground/70" : "text-muted-foreground"}`}>
-          Limited · Malawi
-        </span> */}
+        <span className={`block text-[10px] font-bold uppercase tracking-[0.2em] ${light ? "text-navy-foreground/70" : "text-muted-foreground"}`}>
+          Limited
+        </span>
       </span>
     </Link>
   );
