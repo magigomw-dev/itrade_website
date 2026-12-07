@@ -39,7 +39,7 @@ export function Header() {
         <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }}
-              className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground">
+              className="rounded-full px-4 py-2 text-sm font-bold text-muted-foreground transition hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground">
               {n.label}
             </Link>
           ))}
@@ -54,7 +54,7 @@ export function Header() {
       {open && (
         <nav className="flex flex-col border-t border-border px-5 py-3 lg:hidden">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-medium">
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-bold">
               {n.label}
             </Link>
           ))}
