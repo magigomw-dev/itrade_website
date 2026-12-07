@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, Mail, Phone, Globe, Facebook, Instagram } from "lucide-react";
-import logo from "@/assets/itrade-logo.png.asset.json";
+import logo from "@/assets/itrade-logo.png";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -15,7 +15,7 @@ export function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3">
       <span className="grid h-11 w-14 place-items-center rounded-lg bg-card p-1">
-        <img src={logo.url} alt="iTrade Supplies Limited logo" className="h-full w-full object-contain" />
+        <img src={logo} alt="iTrade Supplies Limited logo" className="h-full w-full object-contain" />
       </span>
       <span className="leading-tight">
         <span className={`block font-display text-lg font-bold ${light ? "text-navy-foreground" : "text-navy"}`}>

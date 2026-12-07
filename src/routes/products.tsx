@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Wheat, Bean, HardHat, Search, ShieldCheck, FileText, Truck, Landmark, Users } from "lucide-react";
-import produce from "@/assets/produce.jpg.asset.json";
-import materials from "@/assets/materials.jpg.asset.json";
+import produce from "@/assets/produce.jpg";
+import materials from "@/assets/materials.jpg";
 import { PageHero, SectionTitle, meta } from "@/components/site";
 
 export const Route = createFileRoute("/products")({
@@ -19,7 +19,7 @@ function Products() {
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2">
-        <img src={produce.url} alt="Groundnuts and pigeon peas" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-elegant" />
+        <img src={produce} alt="Groundnuts and pigeon peas" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-elegant" />
         <div>
           <SectionTitle eyebrow="Export" title="Agricultural commodities" sub="Sourcing, cleaning, grading, packaging, quality control, export documentation and freight forwarding." />
           <div className="mt-8 space-y-4">
@@ -45,7 +45,7 @@ function Products() {
               ))}
             </div>
           </div>
-          <img src={materials.url} alt="Building materials warehouse" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-elegant" />
+          <img src={materials} alt="Building materials warehouse" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-elegant" />
         </div>
       </section>
 

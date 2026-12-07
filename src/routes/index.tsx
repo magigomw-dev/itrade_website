@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Wheat, HardHat, ShieldCheck, FileCheck2, Truck, Handshake } from "lucide-react";
-import port from "@/assets/port.jpg.asset.json";
-import produce from "@/assets/produce.jpg.asset.json";
-import materials from "@/assets/materials.jpg.asset.json";
+import port from "@/assets/port.jpg";
+import produce from "@/assets/produce.jpg";
+import materials from "@/assets/materials.jpg";
 import { SectionTitle, meta } from "@/components/site";
 
 export const Route = createFileRoute("/")({
@@ -14,7 +14,7 @@ function Index() {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <img src={port.url} alt="Container ship at a port at golden hour" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src={port} alt="Container ship at a port at golden hour" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/85 to-navy/30" />
         <div className="mx-auto max-w-7xl px-5 pt-28 pb-24 text-navy-foreground md:pt-40 md:pb-28">
           <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.05] md:text-7xl">
@@ -43,7 +43,7 @@ function Index() {
           ].map((c) => (
             <Link to="/products" key={c.t} className="group overflow-hidden rounded-2xl border border-border bg-card">
               <div className="aspect-[16/10] overflow-hidden">
-                <img src={c.img.url} alt={c.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={c.img} alt={c.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               </div>
               <div className="p-7">
                 <c.icon className="h-8 w-8 text-primary" />
