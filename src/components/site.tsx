@@ -95,6 +95,7 @@ export function Footer() {
       </div>
       <div className="border-t border-navy-foreground/10 py-5 text-center text-xs text-navy-foreground/50">
         © {new Date().getFullYear()} iTrade Supplies Limited. All rights reserved.
+        <p className="mt-1">Powered by Magigo Systems</p>
       </div>
     </footer>
   );
