@@ -128,6 +128,16 @@ pnpm install
 pnpm dev
 ```
 
+## Static production build
+
+Run `pnpm build` to generate the deployable static site in `dist`. The build
+prerenders the home, about, products, compliance, and contact pages as HTML,
+along with the JavaScript, CSS, images, and favicon. Deploy the contents of
+`dist` to a static host. The temporary server bundle used during prerendering
+is written to `.tanstack/server-build` and is not part of the deployment.
+
+Run `pnpm preview` to serve the production build locally before deploying.
+
 Available project scripts:
 
 ```sh
