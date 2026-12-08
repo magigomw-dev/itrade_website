@@ -131,10 +131,10 @@ export function Footer() {
         <div>
           <h4 className="mb-3 font-semibold">Contact</h4>
           <ul className="space-y-2 text-sm text-navy-foreground/70">
-            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" /> info@itrademw.com</li>
-            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" /> md@itrademw.com</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /> +265 88 186 3128</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /> +265 999 037 415</li>
+            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" /> <a href="mailto:info@itrademw.com" className="hover:text-navy-foreground">info@itrademw.com</a></li>
+            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" /> <a href="mailto:md@itrademw.com" className="hover:text-navy-foreground">md@itrademw.com</a></li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /> <a href="tel:+265881863128" className="hover:text-navy-foreground">+265 88 186 3128</a></li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /> <a href="tel:+265999037415" className="hover:text-navy-foreground">+265 999 037 415</a></li>
             <li className="flex gap-2"><Globe className="h-4 w-4 shrink-0" /> www.itrademw.com</li>
             <li className="flex gap-3 pt-1"><Facebook className="h-4 w-4" /><Instagram className="h-4 w-4" /> iTrade Supplies Limited</li>
           </ul>
